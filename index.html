@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>شاشة رمضان — المنصورة</title>
+<meta name="theme-color" content="#070d26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="شاشة رمضان">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070d26'/%3E%3Cpath d='M62 20a32 32 0 1 0 0 60 26 26 0 1 1 0-60z' fill='%23e8c37a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#060b20;
+    --navy2:#0e1738;
+    --gold:#e8c37a;
+    --gold-soft:#f4e0ae;
+    --ink:#f7f1e1;
+    --muted:#9fa9cd;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--navy);color:var(--ink);overflow:hidden;
+    font-family:"Cairo","Geeza Pro","Al Bayan",system-ui,-apple-system,sans-serif;
+    -webkit-user-select:none;user-select:none}
+  body{background:
+      radial-gradient(140% 70% at 50% -10%, #22326f 0%, #142050 32%, #0a1130 62%, #060b20 100%);}
+
+  /* ================= sky ================= */
+  .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .star{position:absolute;background:#fff;border-radius:50%;opacity:.4;
+    animation:twinkle linear infinite;will-change:opacity}
+  @keyframes twinkle{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:.95;transform:scale(1)}}
+
+  .moon{position:fixed;top:-11vmin;left:-13vmin;width:32vmin;height:32vmin;pointer-events:none;z-index:0;
+    opacity:.42;animation:moonPulse 11s ease-in-out infinite;will-change:opacity,transform}
+  .moon svg{width:100%;height:100%;display:block;
+    filter:drop-shadow(0 0 22px rgba(232,195,122,.55))}
+  @keyframes moonPulse{0%,100%{opacity:.3;transform:scale(.97)}50%{opacity:.5;transform:scale(1.03)}}
+
+  .glow{position:fixed;left:50%;top:-26vh;width:130vmax;height:86vmax;transform:translateX(-50%);
+    background:radial-gradient(closest-side, rgba(232,195,122,.16), rgba(232,195,122,0) 68%);
+    pointer-events:none;z-index:0;animation:breathe 10s ease-in-out infinite;will-change:opacity}
+  @keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+
+  /* shooting star */
+  .shoot{position:fixed;top:12%;right:-10vw;width:26vw;height:2px;z-index:0;pointer-events:none;
+    background:linear-gradient(270deg, rgba(255,255,255,0), #fff 40%, rgba(255,255,255,0));
+    opacity:0;border-radius:2px;animation:shoot 13s ease-in infinite}
+  .shoot.s2{top:26%;animation-delay:7.5s;animation-duration:16s;width:20vw}
+  @keyframes shoot{
+    0%,88%{opacity:0;transform:translate3d(0,0,0)}
+    90%{opacity:.9}
+    96%{opacity:0;transform:translate3d(-95vw,14vh,0)}
+    100%{opacity:0;transform:translate3d(-95vw,14vh,0)}
+  }
+
+  /* ================= mosque ================= */
+  .mosque{position:fixed;left:0;right:0;bottom:0;width:100%;height:19vh;z-index:0;pointer-events:none;opacity:.85}
+  .scrim{position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:1;pointer-events:none;
+    background:linear-gradient(to top, rgba(6,11,32,.55), rgba(6,11,32,0))}
+
+  /* ================= lanterns ================= */
+  .lantern{position:fixed;top:0;z-index:1;pointer-events:none;transform-origin:50% 0;
+    animation:sway 7s ease-in-out infinite;will-change:transform;
+    filter:drop-shadow(0 0 10px rgba(255,205,120,.35))}
+  .lantern svg{width:100%;height:auto;display:block}
+  .lantern.l1{left:2.5vmin;width:11vmin}
+  .lantern.l2{left:15vmin;width:7vmin;animation-delay:-2.4s;animation-duration:8.4s;opacity:.85}
+  .lantern.r1{right:2.5vmin;width:11vmin;animation-delay:-3.5s}
+  .lantern.r2{right:15vmin;width:7vmin;animation-delay:-5.2s;animation-duration:9.2s;opacity:.85}
+  @keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+
+  /* ================= layout ================= */
+  main{position:relative;z-index:2;height:100dvh;height:100vh;display:flex;flex-direction:column;
+    justify-content:space-between;text-align:center;
+    padding:calc(var(--safe-t) + 2.2vh) calc(var(--safe-r) + 4vw) calc(var(--safe-b) + 1.6vh) calc(var(--safe-l) + 4vw)}
+
+  header{padding-top:.4vh}
+  h1{font-family:"Amiri",serif;font-weight:700;margin:0;
+    font-size:clamp(24px,6vmin,52px);color:var(--gold-soft);line-height:1.15;
+    text-shadow:0 0 26px rgba(232,195,122,.35)}
+  .verse{font-family:"Amiri",serif;font-size:clamp(11px,2.1vmin,18px);color:rgba(232,195,122,.72);margin-top:.15em}
+  .divider{width:min(46%,260px);height:10px;margin:1.1vh auto .6vh;opacity:.75}
+  .hijri{font-size:clamp(17px,3.6vmin,30px);color:var(--ink);font-weight:600}
+  .greg{font-size:clamp(11px,1.9vmin,16px);color:var(--muted);margin-top:.15em}
+
+  .clock-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto}
+  .clock{font-size:clamp(88px,29vmin,240px);font-weight:800;line-height:.9;
+    font-variant-numeric:tabular-nums;letter-spacing:-.015em;
+    background:linear-gradient(180deg,#fffdf5 0%,#f2d69b 58%,#cfa052 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 28px rgba(232,195,122,.28))}
+  .ampm{font-size:clamp(15px,3vmin,28px);color:var(--gold-soft);font-weight:600;margin-top:.1em;letter-spacing:.06em}
+  .nextp{font-size:clamp(12px,2.2vmin,19px);color:var(--muted);margin-top:1.6vh;letter-spacing:.01em}
+  .nextp b{color:var(--gold-soft);font-weight:700}
+
+  .countdown{background:linear-gradient(180deg, rgba(26,35,80,.96), rgba(14,20,50,.97));
+    border:1px solid rgba(232,195,122,.42);border-radius:20px;
+    padding:1.3vh 3vw;margin-bottom:1.4vh;
+    box-shadow:0 10px 34px rgba(0,0,0,.32)}
+  .cd-label{font-size:clamp(14px,2.7vmin,23px);color:var(--gold-soft);font-weight:600}
+  .cd-time{font-size:clamp(36px,9.4vmin,90px);font-weight:800;line-height:1.05;
+    font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 22px rgba(255,255,255,.14)}
+  .cd-sub{font-size:clamp(11px,1.9vmin,15px);color:var(--muted)}
+
+  .prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6vw}
+  .p{background:rgba(8,13,35,.95);border:1px solid rgba(255,255,255,.10);
+    border-radius:14px;padding:1.15vh .3vw}
+  .p .n{font-size:clamp(11px,1.95vmin,17px);color:var(--muted);font-weight:600}
+  .p .t{font-size:clamp(15px,3.2vmin,29px);font-weight:800;font-variant-numeric:tabular-nums;
+    color:#fff;margin-top:.12em}
+  .p.next{background:linear-gradient(180deg, rgba(232,195,122,.24), rgba(232,195,122,.07));
+    border-color:rgba(232,195,122,.8);box-shadow:0 0 20px rgba(232,195,122,.22)}
+  .p.next .n,.p.next .t{color:var(--gold-soft)}
+
+  footer{margin-top:1.3vh;font-size:clamp(10px,1.75vmin,14px);color:var(--muted);
+    display:flex;justify-content:center;align-items:center;gap:.55em;flex-wrap:wrap}
+  .dot{opacity:.45}
+
+  /* ================= landscape / car screen ================= */
+  @media (orientation:landscape) and (min-aspect-ratio: 5/4){
+    main{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:auto 1fr auto auto;
+      align-items:center;column-gap:3.4vw;row-gap:.8vh;
+      padding:calc(var(--safe-t) + 2vh) calc(var(--safe-r) + 3.4vw) calc(var(--safe-b) + 1.4vh) calc(var(--safe-l) + 3.4vw)}
+    header{grid-column:1 / -1;grid-row:1;text-align:center}
+    .clock-wrap{grid-column:1;grid-row:2}
+    .countdown{grid-column:2;grid-row:2;margin-bottom:0}
+    .prayers{grid-column:1 / -1;grid-row:3}
+    footer{grid-column:1 / -1;grid-row:4;margin-top:.4vh}
+    .moon{width:30vmin;height:30vmin;top:-9vmin;left:-10vmin}
+    .mosque{height:25vh}
+    .scrim{height:28vh}
+    .lantern.l1,.lantern.r1{width:9vmin}
+    .lantern.l2,.lantern.r2{width:6vmin}
+    .clock{font-size:clamp(64px,24vmin,190px)}
+  }
+  @media (max-height:430px){
+    h1{font-size:clamp(18px,4vmin,28px)}
+    .verse{display:none}
+    .clock{font-size:clamp(48px,18vmin,130px)}
+    .cd-time{font-size:clamp(26px,6.6vmin,52px)}
+    .divider{margin:.4vh auto .2vh}
+  }
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<div class="glow"></div>
+<div class="shoot"></div>
+<div class="shoot s2"></div>
+
+<div class="moon" aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <defs>
+      <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(255,225,160,.55)"/>
+        <stop offset="55%" stop-color="rgba(232,195,122,.16)"/>
+        <stop offset="100%" stop-color="rgba(232,195,122,0)"/>
+      </radialGradient>
+      <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff6e0"/>
+        <stop offset="100%" stop-color="#dcae5d"/>
+      </linearGradient>
+    </defs>
+    <circle cx="100" cy="100" r="100" fill="url(#halo)"/>
+    <path d="M124 44a58 58 0 1 0 0 112 46 46 0 1 1 0-112z" fill="url(#cg)"/>
+    <g fill="#f7e6b8" opacity=".95">
+      <path d="M150 58l3.6 9.4 9.4 3.6-9.4 3.6-3.6 9.4-3.6-9.4-9.4-3.6 9.4-3.6z"/>
+      <circle cx="140" cy="104" r="3.2"/>
+      <circle cx="158" cy="88" r="2.2"/>
+    </g>
+  </svg>
+</div>
+
+<svg class="mosque" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a3878"/>
+      <stop offset="100%" stop-color="#111a46"/>
+    </linearGradient>
+    <linearGradient id="mg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d2a63"/>
+      <stop offset="100%" stop-color="#0d1538"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#mg2)" stroke="rgba(232,195,122,.30)" stroke-width="1.2">
+    <rect x="0" y="206" width="1000" height="54"/>
+    <rect x="120" y="196" width="90" height="64"/>
+    <rect x="790" y="196" width="90" height="64"/>
+    <rect x="352" y="186" width="296" height="74"/>
+  </g>
+  <g fill="url(#mg)" stroke="rgba(232,195,122,.55)" stroke-width="1.6">
+    <!-- central dome -->
+    <path d="M400 190 Q400 96 500 74 Q600 96 600 190 Z"/>
+    <!-- side domes -->
+    <path d="M255 200 Q255 140 320 126 Q385 140 385 200 Z"/>
+    <path d="M615 200 Q615 140 680 126 Q745 140 745 200 Z"/>
+    <!-- minarets -->
+    <rect x="160" y="96" width="20" height="164"/>
+    <path d="M152 96 h36 l-18 -26 z"/>
+    <rect x="150" y="120" width="40" height="9" rx="3"/>
+    <rect x="820" y="96" width="20" height="164"/>
+    <path d="M812 96 h36 l-18 -26 z"/>
+    <rect x="810" y="120" width="40" height="9" rx="3"/>
+    <!-- finials -->
+    <path d="M500 74 v-14" stroke="rgba(232,195,122,.75)" stroke-width="3"/>
+    <circle cx="500" cy="54" r="5"/>
+    <path d="M320 126 v-12" stroke="rgba(232,195,122,.6)" stroke-width="2.4"/>
+    <path d="M680 126 v-12" stroke="rgba(232,195,122,.6)" stroke-width="2.4"/>
+  </g>
+  <!-- arcade arches -->
+  <g fill="#070d26" opacity=".55">
+    <path d="M366 260 v-40 a16 16 0 0 1 32 0 v40 z"/>
+    <path d="M410 260 v-40 a16 16 0 0 1 32 0 v40 z"/>
+    <path d="M454 260 v-40 a16 16 0 0 1 32 0 v40 z"/>
+    <path d="M498 260 v-40 a16 16 0 0 1 32 0 v40 z"/>
+    <path d="M542 260 v-40 a16 16 0 0 1 32 0 v40 z"/>
+    <path d="M586 260 v-40 a16 16 0 0 1 32 0 v40 z"/>
+    <path d="M266 260 v-34 a14 14 0 0 1 28 0 v34 z"/>
+    <path d="M306 260 v-34 a14 14 0 0 1 28 0 v34 z"/>
+    <path d="M626 260 v-34 a14 14 0 0 1 28 0 v34 z"/>
+    <path d="M666 260 v-34 a14 14 0 0 1 28 0 v34 z"/>
+  </g>
+  <g fill="#ffd98a" opacity=".9">
+    <rect x="470" y="150" width="9" height="14" rx="4"/>
+    <rect x="521" y="150" width="9" height="14" rx="4"/>
+    <rect x="300" y="166" width="8" height="12" rx="3"/>
+    <rect x="334" y="166" width="8" height="12" rx="3"/>
+    <rect x="660" y="166" width="8" height="12" rx="3"/>
+    <rect x="694" y="166" width="8" height="12" rx="3"/>
+    <rect x="166" y="150" width="8" height="12" rx="3"/>
+    <rect x="826" y="150" width="8" height="12" rx="3"/>
+  </g>
+</svg>
+<div class="scrim"></div>
+
+<svg class="lantern l1" viewBox="0 0 70 200" aria-hidden="true">
+  <line x1="35" y1="0" x2="35" y2="30" stroke="#e8c37a" stroke-width="2" opacity=".75"/>
+  <path d="M22 30 h26 v7 h-26z" fill="#e8c37a" opacity=".9"/>
+  <path d="M24 37 q11 -9 22 0 v56 q-11 12 -22 0z" fill="rgba(232,195,122,.22)" stroke="#e8c37a" stroke-width="2"/>
+  <path d="M31 46 q4 -6 8 0 v38 q-4 6 -8 0z" fill="#ffe1a0" opacity=".95"/>
+  <path d="M24 93 h22 v6 h-22z" fill="#e8c37a" opacity=".9"/>
+  <path d="M35 99 v10" stroke="#e8c37a" stroke-width="2"/>
+  <circle cx="35" cy="114" r="5" fill="#e8c37a" opacity=".95"/>
+  <circle cx="35" cy="128" r="2.4" fill="#e8c37a" opacity=".6"/>
+</svg>
+<svg class="lantern l2" viewBox="0 0 70 200" aria-hidden="true">
+  <line x1="35" y1="0" x2="35" y2="44" stroke="#e8c37a" stroke-width="2" opacity=".65"/>
+  <path d="M23 44 h24 v6 h-24z" fill="#e8c37a" opacity=".85"/>
+  <path d="M25 50 q10 -8 20 0 v48 q-10 11 -20 0z" fill="rgba(232,195,122,.2)" stroke="#e8c37a" stroke-width="1.8"/>
+  <path d="M31 58 q4 -5 8 0 v32 q-4 5 -8 0z" fill="#ffe1a0" opacity=".9"/>
+  <path d="M25 98 h20 v5 h-20z" fill="#e8c37a" opacity=".85"/>
+  <circle cx="35" cy="110" r="4" fill="#e8c37a" opacity=".9"/>
+</svg>
+<svg class="lantern r1" viewBox="0 0 70 200" aria-hidden="true">
+  <line x1="35" y1="0" x2="35" y2="30" stroke="#e8c37a" stroke-width="2" opacity=".75"/>
+  <path d="M22 30 h26 v7 h-26z" fill="#e8c37a" opacity=".9"/>
+  <path d="M24 37 q11 -9 22 0 v56 q-11 12 -22 0z" fill="rgba(232,195,122,.22)" stroke="#e8c37a" stroke-width="2"/>
+  <path d="M31 46 q4 -6 8 0 v38 q-4 6 -8 0z" fill="#ffe1a0" opacity=".95"/>
+  <path d="M24 93 h22 v6 h-22z" fill="#e8c37a" opacity=".9"/>
+  <path d="M35 99 v10" stroke="#e8c37a" stroke-width="2"/>
+  <circle cx="35" cy="114" r="5" fill="#e8c37a" opacity=".95"/>
+  <circle cx="35" cy="128" r="2.4" fill="#e8c37a" opacity=".6"/>
+</svg>
+<svg class="lantern r2" viewBox="0 0 70 200" aria-hidden="true">
+  <line x1="35" y1="0" x2="35" y2="44" stroke="#e8c37a" stroke-width="2" opacity=".65"/>
+  <path d="M23 44 h24 v6 h-24z" fill="#e8c37a" opacity=".85"/>
+  <path d="M25 50 q10 -8 20 0 v48 q-10 11 -20 0z" fill="rgba(232,195,122,.2)" stroke="#e8c37a" stroke-width="1.8"/>
+  <path d="M31 58 q4 -5 8 0 v32 q-4 5 -8 0z" fill="#ffe1a0" opacity=".9"/>
+  <path d="M25 98 h20 v5 h-20z" fill="#e8c37a" opacity=".85"/>
+  <circle cx="35" cy="110" r="4" fill="#e8c37a" opacity=".9"/>
+</svg>
+
+<main>
+  <header>
+    <h1>رمضان كريم</h1>
+    <div class="verse">شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ</div>
+    <svg class="divider" viewBox="0 0 300 12" aria-hidden="true">
+      <path d="M0 6h108" stroke="#e8c37a" stroke-width="1" opacity=".55"/>
+      <path d="M192 6h108" stroke="#e8c37a" stroke-width="1" opacity=".55"/>
+      <path d="M150 1.5l3.2 4.5-3.2 4.5-3.2-4.5z" fill="#e8c37a"/>
+      <circle cx="138" cy="6" r="1.8" fill="#e8c37a" opacity=".8"/>
+      <circle cx="162" cy="6" r="1.8" fill="#e8c37a" opacity=".8"/>
+    </svg>
+    <div class="hijri" id="hijri">…</div>
+    <div class="greg" id="greg">…</div>
+  </header>
+
+  <section class="clock-wrap">
+    <div class="clock" id="clock">--:--</div>
+    <div class="ampm" id="ampm">ص</div>
+    <div class="nextp" id="nextp">الصلاة القادمة …</div>
+  </section>
+
+  <section class="countdown">
+    <div class="cd-label" id="cdLabel">باقي للفطار</div>
+    <div class="cd-time" id="cdTime">--:--:--</div>
+    <div class="cd-sub" id="cdSub">المنصورة · المغرب --:--</div>
+  </section>
+
+  <section class="prayers" id="prayers"></section>
+
+  <footer>
+    <span>المنصورة، مصر</span><span class="dot">•</span>
+    <span>الهيئة المصرية العامة للمساحة</span><span class="dot">•</span>
+    <span id="netState">…</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var LAT=27.56, LON=31.38, TZ="Africa/Cairo", METHOD=5;
+  var CACHE_KEY="ramadanScreenTimes.v1";
+  var NAMES=[["Fajr","الفجر"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
+  var HIJRI_MONTHS=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+  var GREG_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var WEEKDAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+  function pad(n){return n<10?"0"+n:""+n;}
+  function dayKey(y,m,d){return y+"-"+pad(m)+"-"+pad(d);}
+
+  function readCache(){
+    try{ return JSON.parse(localStorage.getItem(CACHE_KEY)||"{}"); }catch(e){ return {}; }
+  }
+  function writeCache(c){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify(c)); }catch(e){} }
+  function prune(c){
+    var keys=Object.keys(c).sort();
+    while(keys.length>4){ delete c[keys.shift()]; }
+    return c;
+  }
+
+  function parseHM(s){
+    var m=/^\s*(\d{1,2}):(\d{2})/.exec(s||"");
+    return m? {h:+m[1], m:+m[2]} : null;
+  }
+
+  function fetchMonth(y,m){
+    var url="https://api.aladhan.com/v1/calendar/"+y+"/"+m+
+      "?latitude="+LAT+"&longitude="+LON+"&method="+METHOD+"&timezonestring="+encodeURIComponent(TZ);
+    return fetch(url,{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("http "+r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j || !j.data) throw new Error("bad payload");
+      var c=readCache(), out={};
+      j.data.forEach(function(day){
+        var g=day.date.gregorian, h=day.date.hijri, t=day.timings;
+        out[dayKey(+g.year,+g.month.number,+g.day)]={
+          timings:{
+            Fajr:parseHM(t.Fajr), Dhuhr:parseHM(t.Dhuhr), Asr:parseHM(t.Asr),
+            Maghrib:parseHM(t.Maghrib), Isha:parseHM(t.Isha)
+          },
+          hijri:{d:+h.day, m:+h.month.number, y:+h.year}
+        };
+      });
+      c[y+"-"+pad(m)]={saved:Date.now(), days:out};
+      prune(c); writeCache(c);
+      return c;
+    });
+  }
+
+  var store=readCache();
+
+  function daysAll(){
+    var all={};
+    Object.keys(store).forEach(function(k){
+      var d=store[k].days||{};
+      Object.keys(d).forEach(function(dk){ all[dk]=d[dk]; });
+    });
+    return all;
+  }
+
+  function refresh(){
+    var now=new Date();
+    var jobs=[fetchMonth(now.getFullYear(), now.getMonth()+1)];
+    if(now.getDate()>=28){
+      var nm=new Date(now.getFullYear(), now.getMonth()+1, 1);
+      jobs.push(fetchMonth(nm.getFullYear(), nm.getMonth()+1));
+    }
+    return Promise.all(jobs.map(function(p){return p.catch(function(){return null;});}))
+      .then(function(res){
+        var ok=res.some(function(x){return !!x;});
+        store=readCache();
+        setNet(ok?"متصل":"محفوظ محليًا");
+        render();
+      });
+  }
+
+  function setNet(txt){
+    var el=document.getElementById("netState");
+    if(el) el.textContent=txt;
+  }
+
+  function atTime(base, hm){
+    if(!hm) return null;
+    return new Date(base.getFullYear(),base.getMonth(),base.getDate(),hm.h,hm.m,0,0);
+  }
+  function hijriIntl(date){
+    try{
+      var p=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"})
+        .formatToParts(date);
+      var o={}; p.forEach(function(x){ o[x.type]=x.value; });
+      var d=parseInt(o.day,10), m=parseInt(o.month,10), y=parseInt(o.year,10);
+      return (d&&m&&y)? {d:d,m:m,y:y} : null;
+    }catch(e){ return null; }
+  }
+
+  function buildStars(){
+    var sky=document.getElementById("sky");
+    if(!sky || sky.dataset.built) return;
+    var n=window.innerWidth<420?46:70;
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<n;i++){
+      var s=document.createElement("i");
+      s.className="star";
+      var sz=(Math.random()*1.9+0.7).toFixed(2);
+      s.style.width=sz+"px"; s.style.height=sz+"px";
+      s.style.left=(Math.random()*100).toFixed(2)+"%";
+      s.style.top=(Math.random()*70).toFixed(2)+"%";
+      s.style.animationDuration=(Math.random()*3.2+2.4).toFixed(2)+"s";
+      s.style.animationDelay=(-Math.random()*6).toFixed(2)+"s";
+      frag.appendChild(s);
+    }
+    sky.appendChild(frag);
+    sky.dataset.built="1";
+  }
+
+  var lastDay="";
+  function render(){
+    var now=new Date();
+    var all=daysAll();
+    var today=dayKey(now.getFullYear(),now.getMonth()+1,now.getDate());
+    var tm=new Date(now.getFullYear(),now.getMonth()+1,now.getDate()+1);
+    var tomKey=dayKey(tm.getFullYear(),tm.getMonth()+1,tm.getDate());
+    var todayData=all[today]||null;
+    var tomData=all[tomKey]||null;
+
+    var h24=now.getHours(), h12=h24%12; if(h12===0) h12=12;
+    document.getElementById("clock").textContent=h12+":"+pad(now.getMinutes());
+    document.getElementById("ampm").textContent=h24<12?"ص":"م";
+
+    var hij=todayData&&todayData.hijri? todayData.hijri : hijriIntl(now);
+    document.getElementById("hijri").textContent = hij
+      ? hij.d+" "+(HIJRI_MONTHS[hij.m-1]||"")+" "+hij.y+" هـ" : "—";
+    document.getElementById("greg").textContent=
+      WEEKDAYS[now.getDay()]+" "+now.getDate()+" "+GREG_MONTHS[now.getMonth()]+" "+now.getFullYear()+" م";
+
+    var t = todayData? todayData.timings : null;
+    var tomFajr = tomData? atTime(tm, tomData.timings.Fajr) : null;
+
+    var prayersEl=document.getElementById("prayers");
+    if(prayersEl.children.length!==NAMES.length){
+      prayersEl.innerHTML="";
+      NAMES.forEach(function(pair){
+        var d=document.createElement("div");
+        d.className="p"; d.dataset.k=pair[0];
+        d.innerHTML='<div class="n">'+pair[1]+'</div><div class="t">--:--</div>';
+        prayersEl.appendChild(d);
+      });
+    }
+
+    var nextName=null, nextAt=null;
+    if(t){
+      for(var i=0;i<NAMES.length;i++){
+        var at=atTime(now,t[NAMES[i][0]]);
+        if(at && at>now && (!nextAt || at<nextAt)){ nextAt=at; nextName=NAMES[i][0]; }
+      }
+      if(!nextAt && tomFajr){ nextAt=tomFajr; nextName="Fajr"; }
+    }
+    NAMES.forEach(function(pair){
+      var el=prayersEl.querySelector('[data-k="'+pair[0]+'"]');
+      if(!el) return;
+      var hm=t? t[pair[0]] : null;
+      el.querySelector(".t").textContent = hm? pad(hm.h)+":"+pad(hm.m) : "--:--";
+      el.classList.toggle("next", nextName===pair[0]);
+    });
+    var npEl=document.getElementById("nextp");
+    if(npEl){
+      if(nextName && nextAt){
+        var npLabel="";
+        NAMES.forEach(function(pp){ if(pp[0]===nextName) npLabel=pp[1]; });
+        npEl.innerHTML="الصلاة القادمة · <b>"+npLabel+" "+pad(nextAt.getHours())+":"+pad(nextAt.getMinutes())+"</b>";
+      }else{
+        npEl.textContent=" ";
+      }
+    }
+
+    var fajrToday = t? atTime(now,t.Fajr) : null;
+    var maghribToday = t? atTime(now,t.Maghrib) : null;
+    var target=null, label="باقي للفطار", sub="";
+
+    if(fajrToday && now<fajrToday){ target=fajrToday; label="باقي للسحور"; }
+    else if(maghribToday && now<maghribToday){ target=maghribToday; label="باقي للفطار"; }
+    else if(tomFajr){ target=tomFajr; label="باقي للسحور"; }
+    else if(maghribToday){ target=maghribToday; label="باقي للفطار"; }
+
+    if(target){
+      var total=Math.max(0,Math.floor((target-now)/1000));
+      document.getElementById("cdTime").textContent=
+        pad(Math.floor(total/3600))+":"+pad(Math.floor((total%3600)/60))+":"+pad(total%60);
+      sub=(label==="باقي للفطار"?"المغرب ":"الفجر ")+pad(target.getHours())+":"+pad(target.getMinutes());
+    }else{
+      document.getElementById("cdTime").textContent="--:--:--";
+      sub="مواقيت غير متاحة — افتح النت مرة واحدة";
+    }
+    document.getElementById("cdLabel").textContent=label;
+    document.getElementById("cdSub").textContent="المنصورة · "+sub;
+
+    if(today!==lastDay){
+      lastDay=today;
+      document.title="شاشة رمضان — "+pad(now.getHours())+":"+pad(now.getMinutes());
+    }
+  }
+
+  var wakeLock=null;
+  function keepAwake(){
+    if(!("wakeLock" in navigator)) return;
+    navigator.wakeLock.request("screen").then(function(l){
+      wakeLock=l;
+      l.addEventListener("release",function(){ wakeLock=null; });
+    }).catch(function(){});
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState==="visible"){ render(); keepAwake(); }
+  });
+
+  buildStars();
+  render();
+  refresh();
+  keepAwake();
+  setInterval(render,1000);
+  setInterval(function(){ if(document.visibilityState==="visible") refresh(); },30*60*1000);
+})();
+</script>
+</body>
+</html>
